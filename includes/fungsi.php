@@ -32,7 +32,6 @@ function daftar_menu($peran)
             ['Persetujuan Izin', '/admin/izin_persetujuan.php'],
             ['Koreksi Absensi', '/admin/koreksi.php'],
             ['Kalender Libur', '/admin/kalender_libur.php'],
-            ['Kategori Izin', '/admin/kategori_izin.php'],
             ['Pengaturan', '/admin/pengaturan.php'],
             ['Rekap (Excel)', '/admin/rekap.php'],
         ];
