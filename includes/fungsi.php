@@ -41,6 +41,7 @@ function daftar_menu($peran)
             ['Scan Absen', '/karyawan/scan.php'],
             ['Riwayat Absensi', '/karyawan/riwayat.php'],
             ['Pengajuan Izin', '/karyawan/izin_ajukan.php'],
+            ['Izin Saya', '/karyawan/izin_saya.php'],
         ];
     }
     return [];
