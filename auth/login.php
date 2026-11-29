@@ -1,8 +1,10 @@
 <?php
 // Form login satu pintu, lalu arahkan sesuai peran (karyawan/admin)
 // Akses: publik
-require __DIR__ . '/../includes/fungsi.php';
-require __DIR__ . '/../config/koneksi.php';   // memulai sesi + BASE_URL
+
+
+require '../includes/fungsi.php';
+require '../config/koneksi.php';   // memulai sesi + BASE_URL
 
 // Sudah login? langsung ke dashboard
 if (isset($_SESSION['id_user'])) {
@@ -28,7 +30,7 @@ if (isset($_POST['login'])) {
 
         // Login pertama -> wajib ganti password
         if ($_SESSION['wajib_ganti']) {
-            redirect(BASE_URL . '/auth/ganti_password.php');
+            redirect( '../auth/ganti_password.php');
         }
         redirect(url_dashboard($user['peran']));
     }
@@ -36,7 +38,7 @@ if (isset($_POST['login'])) {
 }
 
 $judul_halaman = 'Login';
-include __DIR__ . '/../includes/header.php';
+include '../includes/header.php';
 ?>
 <div class="kartu kecil">
     <h2>Login</h2>
@@ -56,4 +58,4 @@ include __DIR__ . '/../includes/header.php';
         <button type="submit" name="login">Masuk</button>
     </form>
 </div>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php include  '../includes/footer.php'; ?>

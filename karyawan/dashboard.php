@@ -1,9 +1,9 @@
 <?php
-require __DIR__ . '/../includes/auth_guard.php';
+require '../includes/auth_guard.php';
 wajib_login('karyawan');
 
 $judul_halaman = 'Dashboard Karyawan';
-include __DIR__ . '/../includes/header.php';
+include '../includes/header.php';
 ?>
 <h1>Dashboard Karyawan</h1>
 <p>Selamat datang, <?= h($_SESSION['nama']) ?>.</p>
@@ -13,4 +13,4 @@ include __DIR__ . '/../includes/header.php';
         <a class="kartu-menu" href="<?= BASE_URL . $m[1] ?>"><?= h($m[0]) ?></a>
     <?php endforeach; ?>
 </div>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
