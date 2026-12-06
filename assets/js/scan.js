@@ -1,3 +1,4 @@
+
 let scanner = null;
 let sedangMemproses = false;
 
@@ -143,3 +144,4 @@ async function kirimAbsensi(kodeQR, latitude, longitude) {
 // Event tombol
 tombolMulai.addEventListener('click', mulaiScan);
 tombolStop.addEventListener('click', hentikanScan);
+

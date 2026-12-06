@@ -1,7 +1,8 @@
 {
     "name": "lenovo/final-project",
     "require": {
-        "phpoffice/phpspreadsheet": "^5.8"
+        "phpoffice/phpspreadsheet": "^5.8",
+        "endroid/qr-code": "^6.0"
     },
     "autoload": {
         "psr-4": {

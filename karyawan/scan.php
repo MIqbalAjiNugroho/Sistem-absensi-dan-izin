@@ -273,3 +273,4 @@ const CSRF_TOKEN = <?= json_encode($_SESSION['csrf_scan']) ?>;
 <script src="<?= BASE_URL ?>/assets/js/scan.js"></script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
+
