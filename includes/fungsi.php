@@ -30,7 +30,7 @@ function daftar_menu($peran)
             ['QR Absensi',       'admin/qr.php',               '🔳', 'Buat QR harian'],
             ['Persetujuan Izin', 'admin/izin_persetujuan.php', '✅', 'Setujui atau tolak izin'],
             ['Rekap Absensi',    'admin/rekap.php',            '📊', 'Laporan per bulan'],
-            ['Kalender Libur',   'admin/libur.php',            '📅', 'Atur hari libur'],
+            ['Kalender Libur',   'admin/kalender_libur.php',   '📅', 'Atur hari libur'],
             ['Pengaturan',       'admin/pengaturan.php',       '⚙️', 'Lokasi, radius, jam kerja'],
         ];
     }
@@ -38,6 +38,7 @@ function daftar_menu($peran)
         ['Scan Absen',      'karyawan/scan.php',        '📷', 'Absen masuk dan pulang'],
         ['Riwayat Absensi', 'karyawan/riwayat.php',     '🕘', 'Lihat catatan kehadiran'],
         ['Pengajuan Izin',  'karyawan/izin_ajukan.php', '📝', 'Ajukan izin dan pantau statusnya'],
+        ['Izin Saya',      'karyawan/izin_saya.php',   '📄', 'Lihat riwayat izin yang diajukan'],
     ];
 }
 
