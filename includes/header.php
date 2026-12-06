@@ -1,11 +1,11 @@
 <?php
-// Pembuka halaman: <head>, Bootstrap, style.css, dan (khusus admin) sidebar
+// Pembuka halaman: <head>, Bootstrap, style.css, dan sidebar untuk yang sudah login
 // Akses: internal
 $akar = $root ?? '';   // awalan alamat: '' (folder utama) atau '../' (di dalam folder)
 $judul_halaman = $judul_halaman ?? 'Beranda';
 
 $login         = isset($_SESSION['id_user']);
-$pakai_sidebar = $login && ($_SESSION['peran'] ?? '') === 'admin';   // karyawan tetap pakai navbar atas
+$pakai_sidebar = $login;   // admin dan karyawan sama-sama pakai sidebar
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -22,8 +22,8 @@ $pakai_sidebar = $login && ($_SESSION['peran'] ?? '') === 'admin';   // karyawan
 
 <?php if ($pakai_sidebar): ?>
 <?php
-    $halaman_ini = basename($_SERVER['SCRIPT_NAME']);
-       $menu_samping = array_merge(
+    $halaman_ini  = basename($_SERVER['SCRIPT_NAME']);
+    $menu_samping = array_merge(
         [['Dashboard', url_dashboard($_SESSION['peran']), '🏠']],
         daftar_menu($_SESSION['peran'])
     );
@@ -44,7 +44,7 @@ $pakai_sidebar = $login && ($_SESSION['peran'] ?? '') === 'admin';   // karyawan
                     $alamat = $akar . $m[1];
                     $aktif  = basename($m[1]) === $halaman_ini; ?>
                     <a href="<?= $alamat ?>" class="menu-samping <?= $aktif ? 'aktif' : '' ?>">
-                       <span><?= $m[2] ?? '▪' ?></span><?= h($m[0]) ?>
+                        <span><?= $m[2] ?? '▪' ?></span><?= h($m[0]) ?>
                     </a>
                 <?php endforeach; ?>
 
@@ -66,15 +66,5 @@ $pakai_sidebar = $login && ($_SESSION['peran'] ?? '') === 'admin';   // karyawan
         <main>
 
 <?php else: ?>
-<?php if ($login): ?>
-<nav class="navbar nav-navy">
-    <div class="container d-flex justify-content-end align-items-center gap-3 small">
-        <span class="badge rounded-pill pil-navy px-3 py-2">
-            <?= htmlspecialchars($_SESSION['nama'] ?? '') ?> &middot; <?= htmlspecialchars($_SESSION['peran'] ?? '') ?>
-        </span>
-        <a href="<?= $akar ?>auth/logout.php" class="btn btn-primary btn-sm fw-semibold">Logout</a>
-    </div>
-</nav>
-<?php endif; ?>
 <main class="flex-grow-1">
 <?php endif; ?>

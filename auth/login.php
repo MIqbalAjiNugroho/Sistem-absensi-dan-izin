@@ -5,11 +5,11 @@
 $root = '../';
 
 require '../includes/fungsi.php';
-require '../config/koneksi.php';   // memulai sesi + BASE_URL
+require '../config/koneksi.php';   // memulai sesi
 
 // Sudah login? langsung ke dashboard
 if (isset($_SESSION['id_user'])) {
-    redirect(url_dashboard($_SESSION['peran']));
+    redirect(url_dashboard($_SESSION['peran'], $root));
 }
 
 $error = '';
@@ -31,9 +31,9 @@ if (isset($_POST['login'])) {
 
         // Login pertama -> wajib ganti password
         if ($_SESSION['wajib_ganti']) {
-            redirect( '../auth/ganti_password.php');
+            redirect('ganti_password.php');
         }
-        redirect(url_dashboard($user['peran']));
+        redirect(url_dashboard($user['peran'], $root));
     }
     $error = 'Username atau password salah, atau akun tidak aktif.';
 }
@@ -73,4 +73,4 @@ include '../includes/header.php';
 
     <a href="<?= $root ?>index.php" class="text-white small text-decoration-none mt-4">&larr; Kembali ke beranda</a>
 </div>
-<?php include  '../includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
