@@ -1,8 +1,7 @@
 <?php
 // Hapus sesi lalu kembali ke login
 // Akses: login
-require __DIR__ . '/../config/koneksi.php';   // memulai sesi + BASE_URL
-
+session_start();
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
     $p = session_get_cookie_params();
@@ -10,5 +9,5 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
-header('Location: ' . BASE_URL . '/auth/login.php');
+header('Location: login.php');
 exit;

@@ -1,11 +1,10 @@
-<?php
-// Penutup halaman (pasangan header.php)
-// Akses: internal
-?>
+<?php if (!empty($pakai_sidebar)): ?>
+        </main>
+    </div>
+</div>
+<?php else: ?>
 </main>
-<footer class="py-4 text-center small text-secondary">
-    &copy; <?= date('Y') ?> Sistem Absensi dan Izin Karyawan
-</footer>
+<?php endif; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
