@@ -1,7 +1,9 @@
 <?php
 // Ganti password; wajib saat login pertama
 // Akses: karyawan & admin
-require __DIR__ . '/../includes/auth_guard.php';
+$root = '../';
+
+require $root . '/includes/auth_guard.php';
 wajib_login();
 
 $error = '';
@@ -33,7 +35,7 @@ if (isset($_POST['simpan'])) {
 }
 
 $judul_halaman = 'Ganti Password';
-include __DIR__ . '/../includes/header.php';
+include $root . '/includes/header.php';
 ?>
 <div class="kartu kecil">
     <h2>Ganti Password</h2>
@@ -60,4 +62,4 @@ include __DIR__ . '/../includes/header.php';
         <button type="submit" name="simpan">Simpan</button>
     </form>
 </div>
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php include $root . '/includes/footer.php'; ?>

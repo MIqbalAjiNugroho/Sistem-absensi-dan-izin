@@ -1,5 +1,7 @@
 <?php
-require_once __DIR__ . '/../includes/auth_guard.php';
+
+$root = '../';
+require_once $root . '/includes/auth_guard.php';
 wajib_login('karyawan');
 
 date_default_timezone_set('Asia/Jakarta');
@@ -223,7 +225,7 @@ if (empty($_SESSION['csrf_scan'])) {
 }
 
 $judul_halaman = 'Scan Absensi';
-include __DIR__ . '/../includes/header.php';
+include $root . '/includes/header.php';
 ?>
 
 <div class="container py-4">
@@ -270,6 +272,6 @@ const URL_PROSES = <?= json_encode(BASE_URL . '/karyawan/scan.php') ?>;
 const CSRF_TOKEN = <?= json_encode($_SESSION['csrf_scan']) ?>;
 </script>
 
-<script src="<?= BASE_URL ?>/assets/js/scan.js"></script>
+<script src="<?= $root ?>assets/js/scan.js"></script>
 
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php include $root . '/includes/footer.php'; ?>

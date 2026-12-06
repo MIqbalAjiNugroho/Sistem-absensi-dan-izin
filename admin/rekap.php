@@ -1,6 +1,9 @@
-<?php include '../config/koneksi.php'; ?>
 <?php
-require __DIR__ . '/../vendor/autoload.php';
+
+$root = '../';
+require_once $root . '/includes/auth_guard.php';
+wajib_login('admin');
+require_once $root . '/vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;

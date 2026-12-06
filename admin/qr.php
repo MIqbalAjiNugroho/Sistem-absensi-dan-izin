@@ -1,9 +1,11 @@
 <?php
 
-require_once __DIR__ . '/../includes/auth_guard.php';
+$root = '../';
+
+require_once $root . '/includes/auth_guard.php';
 wajib_login('admin');
 
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once $root . '/vendor/autoload.php';
 
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Encoding\Encoding;
@@ -302,7 +304,7 @@ try {
 
         </button>
 
-        <a href="<?= BASE_URL ?>/admin/dashboard.php"
+        <a href="<?= $root ?>/admin/dashboard.php"
            class="btn btn-secondary">
 
             Kembali ke Dashboard
