@@ -31,6 +31,7 @@ function daftar_menu($peran)
             ['Persetujuan Izin', 'admin/izin_persetujuan.php', '✅', 'Setujui atau tolak izin'],
             ['Rekap Absensi',    'admin/rekap.php',            '📊', 'Laporan per bulan'],
             ['Kalender Libur',   'admin/kalender_libur.php',   '📅', 'Atur hari libur'],
+            ['Koreksi Absensi',   'admin/koreksi.php',          '✏️', 'Ubah catatan absensi'],
             ['Pengaturan',       'admin/pengaturan.php',       '⚙️', 'Lokasi, radius, jam kerja'],
         ];
     }
