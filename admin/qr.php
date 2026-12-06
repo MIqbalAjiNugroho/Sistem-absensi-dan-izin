@@ -1,4 +1,6 @@
-<?php
-// Perbarui QR masuk & keluar harian
-// Akses: admin
-// TODO: isi nanti
+<!DOCTYPE html>    
+<hhtml lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR ABSEN</title>
