@@ -268,7 +268,7 @@ include $root . '/includes/header.php';
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <script>
-const URL_PROSES = <?= json_encode(BASE_URL . '/karyawan/scan.php') ?>;
+const URL_PROSES = <?= json_encode('scan.php') ?>;
 const CSRF_TOKEN = <?= json_encode($_SESSION['csrf_scan']) ?>;
 </script>
 

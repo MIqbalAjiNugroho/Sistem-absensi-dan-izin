@@ -111,7 +111,7 @@ CREATE TABLE `karyawan` (
 
 INSERT INTO `karyawan` (`id_karyawan`, `nama`, `username`, `password`, `peran`, `tanggal_masuk`, `saldo_cuti`, `wajib_ganti_password`, `aktif`) VALUES
 (1, 'Admin', 'admin', '$2y$10$px3MyPuMFZwaeyd9mYNDW./o/JFgq7jKoYIsNWNzyC4hNlyCwiyfi', 'admin', '2026-01-02', 0, 0, 1),
-(2, 'Raditya izzan', 'budi', '$2y$10$.1YwF6eMPDUqKM0I2LAWZ.cp1ss/cYYyugi6Ib7OTfWp5OaEUoPi6', 'karyawan', '2026-03-04', 12, 1, 1),
+(2, 'Raditya izzan', 'radit', '$2y$10$.1YwF6eMPDUqKM0I2LAWZ.cp1ss/cYYyugi6Ib7OTfWp5OaEUoPi6', 'karyawan', '2026-03-04', 12, 1, 1),
 (3, 'Riski darmawn', 'Riski', '$2y$10$.1YwF6eMPDUqKM0I2LAWZ.cp1ss/cYYyugi6Ib7OTfWp5OaEUoPi6', 'karyawan', '2026-02-10', 12, 1, 1),
 (4, 'Fajar Sampurna', 'Fajar', '$2y$10$.1YwF6eMPDUqKM0I2LAWZ.cp1ss/cYYyugi6Ib7OTfWp5OaEUoPi6', 'karyawan', '2026-08-03', 0, 1, 1);
 

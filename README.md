@@ -6,27 +6,31 @@ ADBO, Basis Data, Pemrograman Web, dan PBO.
 
 ## Fitur
 - Absensi masuk dan pulang dengan scan QR + cek lokasi
-- Pengajuan izin: sakit, urgensi, jauh hari (H-7), lengkap dengan bukti
+- Pengajuan izin (sakit atau lainnya) dengan bukti opsional (JPG/PNG/PDF, maks. 2 MB)
 - Persetujuan izin oleh admin
 - Dashboard persentase kehadiran, rekap bulanan, kalender libur
 
 ## Peran
 - **Karyawan**: absen, ajukan izin, lihat riwayat dan dashboard
-- **Admin** (owner/pengelola): kelola QR, karyawan, izin, rekap, pengaturan
+- **Admin** (owner/pengelola): kelola QR, karyawan, izin, rekap, pengaturan, kalender libur, koreksi absensi.
 
 ## Cara menjalankan (Laragon)
-1. Letakkan folder proyek di `C:\laragon\www\` dengan nama folder `Sistem absensi dan izin`.
-2. Buka Laragon, klik **Start All**.
-3. Buka phpMyAdmin, buat database `sistem_absensi_karyawan`,
+1. Letakkan folder proyek di `C:\laragon\www\` dengan nama folder `FinalProject`.
+2. Buka terminal Laragon, masuk ke folder proyek (`cd FinalProject`), lalu jalankan `composer install`
+   (folder `vendor/` tidak ikut GitHub, jadi wajib dijalankan setelah clone).
+3. Buka Laragon, klik **Start All**.
+4. Buka phpMyAdmin, buat database `sistem_absensi_karyawan`,
    lalu **Import** file `database/sistem_absensi_karyawan.sql`.
-4. Cek `config/koneksi.php`: nama database dan `BASE_URL` sudah sesuai.
-5. Buka `http://localhost/absensi`.
+5. Cek `config/koneksi.php`: nama database sudah sesuai.
+6. Buka `http://localhost/FinalProject`.
 
 ## Akun contoh
 | Username | Password | Peran |
 |---|---|---|
 | admin | admin123 | admin |
-| budi, sari, andi | karyawan123 | karyawan |
+| Riski,Fajar,radit| karyawan123 | karyawan |
+
+Note : Karyawan wajib mengganti password saat login pertama
 
 ## Struktur folder
 - `config/` koneksi database
@@ -41,7 +45,7 @@ ADBO, Basis Data, Pemrograman Web, dan PBO.
 ## Status pengerjaan
 - [x] Rancangan (use case, activity diagram, ERD)
 - [x] Database
-- [ ] Login dan penjaga akses
-- [ ] Absensi (QR + lokasi)
-- [ ] Izin
-- [ ] Dashboard dan rekap
+- [x] Login dan penjaga akses
+- [x] Absensi (QR + lokasi)
+- [x] Izin
+- [x] Dashboard dan Rekap

@@ -1,6 +1,7 @@
 # Bukti izin hanya file statis; blokir eksekusi skrip
-php_flag engine off
-RemoveHandler .php .phtml .php3 .php4 .php5
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
 <FilesMatch "\.(php|phtml|php[0-9]?)$">
     Require all denied
 </FilesMatch>

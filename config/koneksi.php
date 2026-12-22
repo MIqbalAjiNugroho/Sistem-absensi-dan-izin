@@ -4,8 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Alamat dasar proyek di browser (sesuai nama folder di C:\laragon\www)
-define('BASE_URL', '/FinalProject');
+
 
 $host = 'localhost';
 $db   = 'sistem_absensi_karyawan';
