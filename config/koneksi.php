@@ -6,10 +6,11 @@ if (session_status() === PHP_SESSION_NONE) {
 
 
 
-$host = 'localhost';
-$db   = 'sistem_absensi_karyawan';
-$user = 'root';
-$pass = '';
+$host = 'db.starshipcloud.my.id';
+$root = '31016';
+$db   = 'db_141a0be6';
+$user = 'usr_141a0be6';
+$pass = '4Ibe7qnhtt40a9JErD8Cg5nC';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass, [
