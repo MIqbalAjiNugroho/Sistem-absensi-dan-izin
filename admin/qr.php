@@ -9,7 +9,7 @@ require_once $root . '/vendor/autoload.php';
 
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Encoding\Encoding;
-use Endroid\QrCode\Writer\PngWriter;
+use Endroid\QrCode\Writer\SvgWriter;
 
 date_default_timezone_set('Asia/Jakarta');
 
@@ -65,15 +65,15 @@ try {
     }
 
     // Membuat gambar QR
-    $result = (new Builder(
-        writer: new PngWriter(),
-        data: $kode,
-        encoding: new Encoding('UTF-8'),
-        size: 400,
-        margin: 15
-    ))->build();
+   $result = (new Builder(
+    writer: new SvgWriter(),
+    data: $kode,
+    encoding: new Encoding('UTF-8'),
+    size: 400,
+    margin: 15
+))->build();
 
-    $gambar_qr = $result->getDataUri();
+$gambar_qr = $result->getDataUri();
 
 } catch (Throwable $e) {
 
