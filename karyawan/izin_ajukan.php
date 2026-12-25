@@ -31,10 +31,11 @@ if (isset($_POST['ajukan'])) {
     }
 
     // Simpan jika semua valid
+    if (!$error && $bukti && !@move_uploaded_file($f['tmp_name'], $root . 'uploads/bukti/' . $bukti)) {
+        error_log('Upload bukti gagal: ' . (error_get_last()['message'] ?? 'tidak diketahui'));
+        $error[] = 'Bukti gagal disimpan di server. Coba lagi atau hubungi admin.';
+    }
     if (!$error) {
-        if ($bukti) {
-            move_uploaded_file($f['tmp_name'], $root . 'uploads/bukti/' . $bukti);
-        }
         $pdo->prepare("INSERT INTO izin (id_karyawan, jenis_izin, tanggal_mulai, tanggal_selesai, alasan, bukti_file)
                        VALUES (?, ?, ?, ?, ?, ?)")
             ->execute([$_SESSION['id_user'], $jenis, $mulai, $selesai, $alasan, $bukti]);
@@ -42,6 +43,7 @@ if (isset($_POST['ajukan'])) {
         header('Location: izin_ajukan.php');
         exit;
     }
+
 }
 
 $flash = $_SESSION['flash'] ?? null;

@@ -30,7 +30,7 @@ if (isset($_POST['simpan'])) {
         $upd = $pdo->prepare('UPDATE karyawan SET password = ?, wajib_ganti_password = 0 WHERE id_karyawan = ?');
         $upd->execute([password_hash($baru, PASSWORD_DEFAULT), $_SESSION['id_user']]);
         $_SESSION['wajib_ganti'] = false;
-        redirect(url_dashboard($_SESSION['peran']));
+     redirect(url_dashboard($_SESSION['peran'], $root));
     }
 }
 
