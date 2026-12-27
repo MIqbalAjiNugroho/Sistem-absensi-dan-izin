@@ -33,10 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' &&
         // Cari QR Code hari ini
         $stmt = $pdo->prepare("
             SELECT * FROM kode_qr
-            WHERE kode = ? AND tanggal = CURDATE()
+            WHERE kode = ? AND tanggal = ?
             LIMIT 1
         ");
-        $stmt->execute([$kode]);
+        $stmt->execute([$kode, date('Y-m-d')]);
         $qr = $stmt->fetch();
 
         if (!$qr) {
