@@ -28,9 +28,14 @@ ADBO, Basis Data, Pemrograman Web, dan PBO.
 | Username | Password | Peran |
 |---|---|---|
 | admin | admin123 | admin |
-| Riski,Fajar,radit| karyawan123 | karyawan |
+| radit | karyawan123 | karyawan |
+| Riski | karyawan123 | karyawan |
+| Fajar | karyawan123 | karyawan |
+| Iqbal | karyawan123 | karyawan |
+| ahmad | karyawan123 | karyawan |
+| tegar | karyawan123 | karyawan |
 
-Note : Karyawan wajib mengganti password saat login pertama
+Catatan: karyawan login lewat HP untuk scan QR, serta izinkan akses kamera dan lokasi.
 
 ## Struktur folder
 - `config/` koneksi database

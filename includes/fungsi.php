@@ -72,10 +72,15 @@ function ringkasan_kehadiran(PDO $pdo, $id_karyawan, ?DateTimeImmutable $hari_in
     $stmt->execute([$awal->format($f), $akhir->format($f)]);
     $libur = array_flip($stmt->fetchAll(PDO::FETCH_COLUMN));
 
-    // 2. Hari kerja = Senin-Jumat yang bukan libur
+    // Tanggal karyawan mulai bekerja
+    $stmt = $pdo->prepare('SELECT tanggal_masuk FROM karyawan WHERE id_karyawan = ?');
+    $stmt->execute([$id_karyawan]);
+    $mulai_kerja = (string) $stmt->fetchColumn();
+
+    // 2. Hari kerja = Senin-Jumat yang bukan libur, sejak tanggal masuk
     $hari_kerja = [];
     for ($d = $awal; $d <= $akhir; $d = $d->modify('+1 day')) {
-        if ((int) $d->format('N') <= 5 && !isset($libur[$d->format($f)])) {
+        if ($d->format($f) >= $mulai_kerja && (int) $d->format('N') <= 5 && !isset($libur[$d->format($f)])) {
             $hari_kerja[$d->format($f)] = true;
         }
     }

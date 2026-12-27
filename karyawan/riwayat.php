@@ -29,6 +29,10 @@ $bulan_sesudah = $awal->modify('+1 month')->format('Y-m');
 $ada_sesudah   = $bulan_sesudah <= $hari_ini->format('Y-m');
 
 // ===== Data =====
+// Tanggal karyawan mulai bekerja
+$stmt = $pdo->prepare('SELECT tanggal_masuk FROM karyawan WHERE id_karyawan = ?');
+$stmt->execute([$id]);
+$mulai_kerja = (string) $stmt->fetchColumn();
 // Hari libur
 $stmt = $pdo->prepare('SELECT tanggal, keterangan FROM kalender_libur WHERE tanggal BETWEEN ? AND ?');
 $stmt->execute([$awal->format($f), $akhir->format($f)]);
@@ -65,6 +69,9 @@ $ringkas = ['hadir' => 0, 'terlambat' => 0, 'pulang_cepat' => 0, 'izin' => 0, 'a
 
 for ($d = $batas; $d >= $awal; $d = $d->modify('-1 day')) {
     $k    = $d->format($f);
+    if ($k < $mulai_kerja) {
+        break;
+    }
     $kerja = (int) $d->format('N') <= 5 && !isset($libur[$k]);
     $a    = $absen[$k] ?? null;
     $ada_masuk = $a && $a['jam_masuk'] !== null;

@@ -67,14 +67,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // --- Aktifkan / nonaktifkan ---
+    // --- Aktifkan / hapus akun ---
     if ($aksi === 'aktif') {
         $id = (int) ($_POST['id_karyawan'] ?? 0);
+
+        $q = $pdo->prepare("SELECT peran, aktif FROM karyawan WHERE id_karyawan = ?");
+        $q->execute([$id]);
+        $akun = $q->fetch();
+
         if ($id === (int) $_SESSION['id_user']) {
-            $_SESSION['flash'] = ['warning', 'Anda tidak bisa menonaktifkan akun sendiri.'];
+            $_SESSION['flash'] = ['warning', 'Anda tidak bisa menghapus akun sendiri.'];
+        } elseif (!$akun) {
+            $_SESSION['flash'] = ['warning', 'Akun tidak ditemukan.'];
+        } elseif (!$akun['aktif']) {
+            $pdo->prepare("UPDATE karyawan SET aktif = 1 WHERE id_karyawan = ?")->execute([$id]);
+            $_SESSION['flash'] = ['success', 'Akun diaktifkan kembali.'];
+        } elseif ($akun['peran'] === 'admin') {
+            $_SESSION['flash'] = ['warning', 'Akun admin tidak bisa dihapus.'];
         } else {
-            $pdo->prepare("UPDATE karyawan SET aktif = 1 - aktif WHERE id_karyawan = ?")->execute([$id]);
-            $_SESSION['flash'] = ['success', 'Status karyawan diperbarui.'];
+            try {
+                // Hapus data terkait dulu, baru akunnya
+                $pdo->beginTransaction();
+                $pdo->prepare("DELETE FROM absensi WHERE id_karyawan = ?")->execute([$id]);
+                $pdo->prepare("DELETE FROM izin WHERE id_karyawan = ?")->execute([$id]);
+                $pdo->prepare("DELETE FROM karyawan WHERE id_karyawan = ?")->execute([$id]);
+                $pdo->commit();
+                $_SESSION['flash'] = ['success', 'Akun berhasil dihapus.'];
+            } catch (PDOException $e) {
+                $pdo->rollBack();
+                error_log($e->getMessage());
+                $_SESSION['flash'] = ['danger', 'Akun gagal dihapus karena masih dipakai data lain.'];
+            }
         }
         header('Location: karyawan.php');
         exit;
@@ -213,7 +236,7 @@ include $root . 'includes/header.php';
                         </td>
                         <td class="d-flex gap-2">
                             <a href="karyawan.php?edit=<?= (int) $r['id_karyawan'] ?>" class="btn btn-outline-primary btn-sm">Ubah</a>
-                            <form method="post" onsubmit="return confirm('Ubah status karyawan ini?');">
+                            <form method="post" onsubmit="return confirm('<?= $r['aktif'] ? 'Akun ini akan DIHAPUS PERMANEN beserta absensi dan izinnya. Lanjutkan?' : 'Aktifkan akun ini?' ?>');">
                                 <input type="hidden" name="aksi" value="aktif">
                                 <input type="hidden" name="id_karyawan" value="<?= (int) $r['id_karyawan'] ?>">
                                 <button type="submit" class="btn btn-outline-<?= $r['aktif'] ? 'danger' : 'success' ?> btn-sm">
