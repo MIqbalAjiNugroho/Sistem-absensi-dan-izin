@@ -1,16 +1,17 @@
 <?php
 // Koneksi database (PDO) dan sesi
+ini_set('display_errors', '0');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-
-
-$host = 'db.starshipcloud.my.id';
-$port = '31016';
-$db   = 'db_141a0be6';
-$user = 'usr_141a0be6';
-$pass = '4Ibe7qnhtt40a9JErD8Cg5nC';
+$env  = parse_ini_file(__DIR__ . '/../.env');
+$host = $env['DB_HOST'];
+$port = $env['DB_PORT'];
+$db   = $env['DB_NAME'];
+$user = $env['DB_USER'];
+$pass = $env['DB_PASS'];
 
 try {
     $pdo = new PDO("mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4", $user, $pass, [

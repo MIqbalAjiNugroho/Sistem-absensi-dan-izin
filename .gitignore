@@ -1,3 +1,4 @@
 /vendor/
 /uploads/bukti/*
 !/uploads/bukti/.gitkeep
+.env
