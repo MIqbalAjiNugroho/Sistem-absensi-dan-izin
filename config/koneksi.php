@@ -6,7 +6,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$env  = parse_ini_file(__DIR__ . '/../.env');
+$file = __DIR__ . '/../.env';
+$env  = is_file($file) ? parse_ini_file($file) : getenv();
 $host = $env['DB_HOST'];
 $port = $env['DB_PORT'];
 $db   = $env['DB_NAME'];
