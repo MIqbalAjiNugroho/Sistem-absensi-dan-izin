@@ -16,12 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $status = $aksi === 'setuju' ? 'disetujui' : 'ditolak';
 
         // Hanya izin yang masih 'menunggu' yang boleh diproses (cegah proses dua kali)
-        $q = $pdo->prepare("UPDATE izin
-                            SET status = ?, catatan_admin = ?, id_admin = ?, tanggal_diproses = NOW()
-                            WHERE id_izin = ? AND status = 'menunggu'");
-        $q->execute([$status, $catatan, $_SESSION['id_user'], $id_izin]);
+        require_once $root . 'classes/Izin.php';
+        $berhasil = (new Izin($pdo))->proses($id_izin, $status, $catatan, (int) $_SESSION['id_user']);
 
-        $_SESSION['flash'] = $q->rowCount() > 0
+        $_SESSION['flash'] = $berhasil
             ? ['success', 'Izin berhasil ' . $status . '.']
             : ['warning', 'Izin tidak ditemukan atau sudah diproses.'];
     }

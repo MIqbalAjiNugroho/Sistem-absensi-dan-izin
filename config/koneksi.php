@@ -6,18 +6,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$env  = parse_ini_file(__DIR__ . '/../.env');
-$host = $env['DB_HOST'];
-$port = $env['DB_PORT'];
-$db   = $env['DB_NAME'];
-$user = $env['DB_USER'];
-$pass = $env['DB_PASS'];
+$file = __DIR__ . '/../.env';
+$env  = is_file($file) ? parse_ini_file($file) : getenv();
+require_once __DIR__ . '/../classes/Database.php';
 
 try {
-    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4", $user, $pass, [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
+    $pdo = (new Database($env))->getKoneksi();
 } catch (PDOException $e) {
     die('Koneksi database gagal. Pastikan MySQL menyala dan nama database benar.');
 }

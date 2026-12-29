@@ -36,9 +36,8 @@ if (isset($_POST['ajukan'])) {
         $error[] = 'Bukti gagal disimpan di server. Coba lagi atau hubungi admin.';
     }
     if (!$error) {
-        $pdo->prepare("INSERT INTO izin (id_karyawan, jenis_izin, tanggal_mulai, tanggal_selesai, alasan, bukti_file)
-                       VALUES (?, ?, ?, ?, ?, ?)")
-            ->execute([$_SESSION['id_user'], $jenis, $mulai, $selesai, $alasan, $bukti]);
+        require_once $root . 'classes/Izin.php';
+        (new Izin($pdo))->ajukan((int) $_SESSION['id_user'], $jenis, $mulai, $selesai, $alasan, $bukti);
         $_SESSION['flash'] = 'Pengajuan izin berhasil dikirim.';
         header('Location: izin_ajukan.php');
         exit;

@@ -6,6 +6,7 @@ $root = '../';
 
 require '../includes/fungsi.php';
 require '../config/koneksi.php';   // memulai sesi
+require_once '../classes/User.php';
 
 // Sudah login? langsung ke dashboard
 if (isset($_SESSION['id_user'])) {
@@ -33,7 +34,7 @@ if (isset($_POST['login'])) {
         if ($_SESSION['wajib_ganti']) {
             redirect('ganti_password.php');
         }
-        redirect(url_dashboard($user['peran'], $root));
+        redirect(User::buat($user)->halamanUtama($root));
     }
     $error = 'Username atau password salah, atau akun tidak aktif.';
 }
